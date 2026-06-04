@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preload" href="style.css" as="style" onload="this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="style.css">
+    </noscript>
+
+    <title>Graal Mod Menu</title>
+
+</head>
+
+<body>
+    <div class="mod-menu" id="modMenu">
+        <div class="menu-header" id="menuHeader">
+            <div class="menu-title">GRAAL MOD MENU</div>
+            <div class="minimize-btn" onclick="minimizeMenu()" title="Minimizar">−</div>
+        </div>
+
+        <div class="menu-content">
+            <div class="menu-section">
+                <div class="section-title">Player</div>
+
+                <div class="menu-item">
+                    <span class="item-label">Hitbox</span>
+                    <div class="slider-container">
+                        <div class="slider-value" id="hitbox_value">4</div>
+                        <input type="range" id="hitbox" min="0" max="4" value="4" step="0.1" class="slider"
+                            oninput="updateSlider(this, 'hitbox_value','')">
+                    </div>
+                    <div class="hotkey-controls">
+                        <button class="hotkey-button decrease" id="hitbox_hotkey_inc" data-slider="hitbox"
+                            data-action="decrease" onclick="setHotkey(this)">
+                            No Key
+                        </button>
+                        <button class="hotkey-button increase" id="hitbox_hotkey_dec" data-slider="hitbox"
+                            data-action="increase" onclick="setHotkey(this)">
+                            No Key
+                        </button>
+                    </div>
+                </div>
+
+                 
+
+
+            </div>
+            
+            <div class="menu-section">
+                <div class="section-title">Aimbot</div>
+
+                <div class="menu-item">
+                    <span class="item-label">Enabled</span>
+                    <div class="toggle-switch" id="aimbot" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+
+                    </div>
+                    <button class="hotkey-button" id="aimbot_key" onclick="setHotkey(this)">
+                        No Key
+                    </button>
+                </div>
+
+
+                <div class="menu-item">
+                    <span class="item-label"
+                        data-desc="Number of hits that will be dealt if the enemy is within range.">Hits</span>
+                    <div class="slider-container">
+                        <div class="slider-value" id="hits_count">0</div>
+                        <input type="range" id="hits" min="0" max="255" value="-1" step="1" class="slider"
+                            oninput="updateSlider(this, 'hits_count','')">
+                    </div>
+
+                </div>
+
+                <div class="menu-item">
+                    <span class="item-label"
+                        data-desc="The time the player will remain stationary after performing the attack.">Freeze
+                        Delay</span>
+                    <div class="slider-container">
+                        <div class="slider-value" id="freeze_delay">0.3</div>
+                        <input type="range" id="freeze" min="0" max="1" value="0.3" step="0.1" class="slider"
+                            oninput="updateSlider(this, 'freeze_delay','')">
+                    </div>
+
+                </div>
+
+                <div class="menu-item">
+                    <span class="item-label" data-desc="Delay to reset attacks">Reset Delay</span>
+                    <div class="slider-container">
+                        <div class="slider-value" id="reset_delay">0</div>
+                        <input type="range" id="reset" min="0" max="10" value="0" step="0.1" class="slider"
+                            oninput="updateSlider(this, 'reset_delay','')">
+                    </div>
+
+                </div>
+
+                <div class="menu-item">
+                    <span class="item-label" data-desc="Define the minimum range for attacking a player.">Range</span>
+                    <div class="slider-container">
+                        <div class="slider-value" id="range_slider">22</div>
+                        <input type="range" id="range" min="0" max="50" value="22" step="0.1" class="slider"
+                            oninput="updateSlider(this, 'range_slider','')">
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div class="menu-section">
+                <div class="section-title">Admin</div>
+
+                <div class="menu-item">
+                    <span class="item-label"
+                        data-desc="The administrator reveals that he is invisible in the room.">Reveal Admin</span>
+                    <div class="toggle-switch" id="view_admin" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+
+                    </div>
+                    <button class="hotkey-button" id="reveal_key" onclick="setHotkey(this)">
+                        No Key
+                    </button>
+                </div>
+            </div>
+            <div class="menu-section">
+                <div class="section-title">Settings</div>
+
+                <div class="menu-item">
+                    <span class="item-label">Hide Menu</span>
+                    <div class="toggle-switch" id="hide_menu" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <button class="hotkey-button" id="settings_visible" onclick="setHotkey(this)"
+                        data-key="AUDIOVOLUMEDOWN">
+                        No Key
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <span class="item-label">Disable Toast</span>
+                    <div class="toggle-switch" id="disable_toast" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <button class="hotkey-button" id="settings_disable_toast" onclick="setHotkey(this)">
+                        No Key
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="menu-footer" id="footer-menu" style="cursor: pointer;" title="Join our Discord Server">
+            <div class="footer-text">
+                <svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" width="20"
+                    height="20" style="vertical-align: middle; margin-right: 8px;">
+                    <path fill="#d4a574"
+                        d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" />
+                </svg>
+                Meet Our Server
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante -->
+    <div class="floating-btn" id="floatingBtn">
+        <div class="floating-btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 28"
+                preserveAspectRatio="xMidYMid meet">
+                <g transform="translate(0,28) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+                    <path
+                        d="M125 268 c-11 -6 -32 -22 -47 -35 -14 -14 -31 -22 -38 -18 -19 12 -40 -16 -40 -52 0 -27 10 -45 50 -88 91 -95 129 -95 220 0 40 43 50 61 50 88 0 36 -21 64 -40 52 -7 -4 -24 4 -38 18 -50 46 -81 55 -117 35z m5 -46 c0 -16 7 -37 15 -48 15 -19 15 -19 30 0 8 11 15 32 15 48 0 15 4 28 8 28 18 0 72 -67 77 -95 5 -26 -2 -37 -45 -83 -28 -28 -60 -52 -70 -52 -10 0 -42 24 -70 53 -43 45 -50 56 -45 82 5 28 59 95 77 95 4 0 8 -13 8 -28z m-90 -41 c0 -11 -5 -23 -10 -26 -6 -4 -7 -11 -4 -17 4 -7 2 -8 -4 -4 -13 8 -16 48 -5 59 12 13 23 7 23 -12z m268 -10 c2 -13 -2 -28 -9 -35 -9 -8 -10 -8 -5 1 3 6 2 14 -4 18 -5 3 -10 15 -10 26 0 28 24 19 28 -10z" />
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
